@@ -1,0 +1,66 @@
+# my_config.rviz
+
+global_options:
+  background_color: 25 25 25 # Background color is dark gray
+  fixed_frame: map # Fixed coordinate frame is 'map'
+
+panels: # Configure panels
+  - class: rviz2/DisplaysPanel
+    name: Displays
+    expanded: false
+
+  - class: rviz2/ToolPropertiesPanel
+    name: Tool Properties
+    expanded: false
+
+  - class: rviz2/ViewsPanel
+    name: Views
+    expanded: true
+
+  - class: rviz2/TimePanel
+    name: Time
+    expanded: true
+
+# Add a 3D view
+view_controllers:
+  - name: "My View"
+    class: rviz2/OrbitViewController
+    target_frame: base_link # Specify target coordinate frame
+    distance: 5.0 # Distance between camera and target
+    yaw: 0.0 # Camera yaw angle
+    pitch: -1.0 # Camera pitch angle
+
+# Add a point cloud display
+displays:
+  - name: "PointCloud2"
+    enabled: true
+    type: rviz2/PointCloud2
+    topic: "/pointcloud_topic"
+    color_transformer: FlatColor
+    material: FlatColor
+
+  # Add a robot model display
+  - name: "RobotModel"
+    enabled: true
+    type: rviz2/RobotModel
+    robot_description: $(find my_package)/urdf/my_robot.urdf
+    update_rate: 30
+
+  # Add a path display
+  - name: "Path"
+    enabled: true
+    type: rviz2/Path
+    topic: "/path_topic"
+    color: 255 0 0 # Path color is red
+
+  # Add a TF display
+  - name: "TF"
+    enabled: true
+    type: rviz2/TF
+
+  # Add a LaserScan display
+  - name: "LaserScan"
+    enabled: true
+    type: rviz2/LaserScan
+    topic: "/laser_scan_topic"
+    color_transformer: Rainbow
